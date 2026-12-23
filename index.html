@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dinosaur by Committee</title>
+<meta name="description" content="One dinosaur, up to eight brains. A co-op party game for the TV, played with your phones.">
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc814'/%3E%3Cpath d='M5 9h17a5 5 0 0 1 5 5v3H14l13 3v4H11a6 6 0 0 1-6-6z' fill='%231f2a44'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home" class="screen" hidden>
+  <canvas id="homeDino" width="760" height="560" aria-hidden="true"></canvas>
+  <div class="home-copy">
+    <h1>Dinosaur by Committee</h1>
+    <p class="lead">One dinosaur. Up to eight brains. Each phone controls one bit of the body.</p>
+    <button id="hostBtn" class="btn big">Play on this screen</button>
+    <form id="codeForm" class="code-form">
+      <label for="codeInput">On a phone? Type the code from the TV</label>
+      <span><input id="codeInput" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE"><button class="btn">Join</button></span>
+    </form>
+  </div>
+</main>
+
+<main id="tv" hidden>
+  <canvas id="stage" width="1280" height="720"></canvas>
+  <div id="ui">
+    <div id="goal" hidden><span id="goalText"></span><b id="clock"></b></div>
+
+    <section id="lobby" class="layer" hidden>
+      <div class="join card">
+        <p>Scan to join</p>
+        <canvas id="qr" width="10" height="10" role="img" aria-label="QR code that opens the controller"></canvas>
+        <p class="room" id="roomCode"></p>
+        <p class="url" id="joinUrl"></p>
+        <p class="net" id="netStatus" role="status">Opening the line...</p>
+      </div>
+      <div class="lobby-main">
+        <h1>Dinosaur by Committee</h1>
+        <p class="lead" id="lobbyMsg"></p>
+        <button id="startBtn" class="btn big" hidden>Start</button>
+      </div>
+    </section>
+
+    <section id="brief" class="layer" hidden>
+      <div class="card brief-card">
+        <p class="kicker" id="briefNo"></p>
+        <h2 id="briefTitle"></h2>
+        <p id="briefText"></p>
+        <p class="wait" id="briefWait"></p>
+        <button id="goBtn" class="btn big">Go!</button>
+      </div>
+    </section>
+
+    <section id="clear" class="layer" hidden>
+      <div class="card clear-card">
+        <h2 id="clearTitle"></h2>
+        <div id="stars" aria-label="Stars"></div>
+        <p id="clearTime"></p>
+        <div id="photos"></div>
+        <div id="awards"></div>
+        <p class="wait" id="clearWait"></p>
+        <button id="nextBtn" class="btn big">Next</button>
+      </div>
+    </section>
+
+    <div id="banner" hidden></div>
+    <div id="chips"></div>
+    <div id="tools">
+      <button id="muteBtn" class="tool">Sound on</button>
+      <button id="musicBtn" class="tool">Music on</button>
+      <button id="voiceBtn" class="tool">Voice on</button>
+      <button id="fullBtn" class="tool">Full screen</button>
+      <span id="cornerCode"></span>
+    </div>
+  </div>
+</main>
+
+<main id="phone" hidden>
+  <form id="nameForm" class="phone-card">
+    <h1>Dinosaur by Committee</h1>
+    <label for="nameInput">What should we call you?</label>
+    <input id="nameInput" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Grandma">
+    <button class="btn big">Join the dinosaur</button>
+  </form>
+  <div id="pad" hidden>
+    <header>
+      <canvas id="mini" width="300" height="240" aria-hidden="true"></canvas>
+      <div><b id="padName"></b><span id="padMsg" role="status"></span></div>
+    </header>
+    <div id="parts"></div>
+    <footer id="captain" hidden>
+      <label id="levelRow">Start at <select id="levelPick"></select></label>
+      <button id="skipBtn" class="btn small">Skip this one</button>
+      <button id="mainBtn" class="btn big"></button>
+    </footer>
+  </div>
+</main>
+
+<noscript>This game needs JavaScript.</noscript>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="js/core.js"></script>
+<script src="js/net.js"></script>
+<script src="js/dino.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/host.js"></script>
+<script src="js/phone.js"></script>
+</body>
+</html>
